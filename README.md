@@ -26,7 +26,7 @@ Building multi-agent systems is like managing a stock portfolio—you need to kn
 
 ## 🎥 Dashboard Preview
 *(Add a screenshot of your dashboard here showing the Green/Red metrics)*
-![AgentX Executive Dashboard](https://via.placeholder.com/800x400.png?text=AgentX+Executive+Dashboard)
+![AgentX Executive Dashboard](./assets/Dashboard.png)
 
 ## 🛠️ Installation & Setup
 
