@@ -1,0 +1,10 @@
+README.md
+setup.py
+agentx/__init__.py
+agentx/core.py
+agentx/tracer.py
+agentx_trace.egg-info/PKG-INFO
+agentx_trace.egg-info/SOURCES.txt
+agentx_trace.egg-info/dependency_links.txt
+agentx_trace.egg-info/requires.txt
+agentx_trace.egg-info/top_level.txt

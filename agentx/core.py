@@ -5,7 +5,7 @@ from datetime import datetime
 DB_NAME = "agentx_traces.db"
 
 def safe_serialize(obj):
-    """Helper to convert any Python object to a JSON-safe format."""
+    """Convert complex objects into strings for JSON storage."""
     if isinstance(obj, (datetime,)):
         return obj.isoformat()
     if hasattr(obj, '__dict__'):
@@ -37,17 +37,8 @@ def save_trace(run_id, step_name, input_data, output_data, start_time, end_time,
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     
-    # Force conversion to JSON string using our safe serializer
-    try:
-        input_json = json.dumps(input_data, default=safe_serialize)
-    except:
-        input_json = json.dumps(str(input_data))
-        
-    try:
-        output_json = json.dumps(output_data, default=safe_serialize)
-    except:
-        output_json = json.dumps(str(output_data))
-
+    input_json = json.dumps(input_data, default=safe_serialize)
+    output_json = json.dumps(output_data, default=safe_serialize)
     duration = end_time - start_time
 
     cursor.execute('''

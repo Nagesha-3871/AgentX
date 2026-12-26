@@ -1,4 +1,4 @@
-# 🕵️ AgentX: Lightweight Observability for AI Agents
+# 🕵️ AgentX: AI Agent Observability & Debugging Platform
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.8+-blue?logo=python" alt="Python Version">
@@ -7,90 +7,89 @@
   <img src="https://img.shields.io/badge/Database-SQLite-lightgrey?logo=sqlite" alt="SQLite">
 </p>
 
-**AgentX** is a simple, open-source tracing tool designed to bring visibility to multi-agent AI workflows. It allows developers to trace, visualize, and debug agent steps with zero configuration.
+**AgentX** is a lightweight, open-source tool that brings "Stock Market" style visibility to your AI agent workflows. It traces every step, explains failures in plain English, and allows you to replay errors instantly.
 
 ---
 
 ## 🚀 Why AgentX?
-Multi-agent frameworks (like LangGraph or CrewAI) often act as "black boxes." When a workflow fails at step 3, it's hard to know why. AgentX solves this by:
-*   **Auto-tracing** every function call (inputs, outputs, latency).
-*   **Visualizing** the workflow in a local dashboard.
-*   **Enabling Replay** of failed steps from saved checkpoints.
+Building multi-agent systems is like managing a stock portfolio—you need to know what's up, what's down, and why. AgentX solves the "Black Box" problem by:
+*   **Auto-tracing** inputs, outputs, and latency for every agent step.
+*   **Visualizing** performance with green/red success signals.
+*   **Explaining** errors in non-technical language (e.g., "Network Lag" instead of "TimeoutError").
+*   **Generating** downloadable executive reports for stakeholders.
 
-## ✨ Features
-*   ⚡ **One-line Integration:** Just add `@trace` to any Python function.
-*   📊 **Visual Dashboard:** See a timeline of agent steps, token usage, and errors.
-*   💾 **Local-First:** All data is stored in a local SQLite file (`agentx_traces.db`). Your data never leaves your machine.
-*   🔄 **Debug & Replay:** Re-run specific failed steps with their original inputs.
+## ✨ Key Features
+*   📈 **Market-Style Dashboard:** Real-time metrics showing success rates and response times.
+*   📄 **Plain English Reports:** One-click download of failure analysis and solutions.
+*   🔄 **Instant Replay:** Re-run failed steps with their original data to debug faster.
+*   💾 **Local-First Privacy:** All data stays in your local `agentx_traces.db`.
 
-## 🎥 Demo
-*(Replace this link with a screenshot or GIF of your dashboard once you upload one!)*
-![AgentX Dashboard Demo](https://via.placeholder.com/800x400.png?text=AgentX+Dashboard+Preview)
+## 🎥 Dashboard Preview
+*(Add a screenshot of your dashboard here showing the Green/Red metrics)*
+![AgentX Executive Dashboard](https://via.placeholder.com/800x400.png?text=AgentX+Executive+Dashboard)
 
-## 🛠️ Installation
+## 🛠️ Installation & Setup
 
-1. Clone the repository:
+1. **Clone the repository:**
 ```bash
 git clone https://github.com/yourusername/agentx.git
 cd agentx
 ```
 
-2. Create a virtual environment and install dependencies:
+2. **Install dependencies:**
 ```bash
 python -m venv .venv
 .venv\Scripts\activate  # On Windows
-pip install streamlit
+pip install -e .
 ```
 
 ## 🚀 Quick Start
 
-### 1. Trace your Agent
-Create a Python file (e.g., `my_agent.py`) and use the `@trace` decorator:
-
+### 1. Trace Your Agents
+Simply add the `@trace` decorator to any function:
 ```python
 from agentx import trace
-import time
 
 @trace
-def fetch_data():
-    time.sleep(1)
-    return {"user": "Nagesha", "id": 101}
-
-@trace
-def process_data(data):
-    return f"Processed data for {data['user']}"
-
-if __name__ == "__main__":
-    data = fetch_data()
-    process_data(data)
+def my_ai_agent():
+    return {"result": "success"}
 ```
 
-### 2. Run your Agent
+### 2. Run the Stress Test (25+ Scenarios)
+Test the system with various API limits, memory errors, and logic failures:
 ```bash
-python my_agent.py
+python stress_test.py
 ```
 
-### 3. View the Dashboard
-Open the visual interface to see your traces:
+### 3. Launch the Executive Dashboard
 ```bash
 streamlit run dashboard/app.py
 ```
 
+## 📊 Understanding the Dashboard
+
+| Feature | Description |
+| :--- | :--- |
+| **Live Market Status** | Shows total agents, success rate, and avg response time. |
+| **Failure Analysis** | Explains *why* an agent failed (e.g., "Token Limit Exceeded"). |
+| **Actionable Solutions** | Provides plain-English fixes for every error. |
+| **Executive Report** | A downloadable `.txt` summary for managers and clients. |
+
 ## 🏗️ Project Structure
 ```text
 agentx/
-├── agentx/              # The core library
-│   ├── __init__.py
-│   ├── core.py          # Database engine (SQLite)
-│   └── tracer.py        # The @trace decorator
-├── dashboard/           # The Streamlit UI
-│   └── app.py
-├── test_agent.py        # Example usage
+├── agentx/              # Core Library
+│   ├── core.py          # Database Engine
+│   └── tracer.py        # Tracing Decorator
+├── dashboard/           # UI Layer
+│   └── app.py           # Streamlit Executive Dashboard
+├── stress_test.py       # 25+ Scenario Test Suite
+├── setup.py             # Packaging Config
 └── README.md
 ```
 
 ## 🤝 Contributing
-Contributions are welcome! Please feel free to submit a Pull Request.
+We welcome contributions! If you have ideas for new integrations (like LangChain or CrewAI), please open an issue.
 
 ## 📄 License
 This project is licensed under the MIT License.
